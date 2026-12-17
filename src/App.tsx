@@ -11,6 +11,7 @@ import {
   LayoutGrid,
   Moon,
   Radio,
+  Share2,
   Smartphone,
   Sparkles,
   Sun,
@@ -142,9 +143,18 @@ function handleCardPointerMove(e: PointerEvent<HTMLElement>) {
   e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
 }
 
+function getInitialTab(): PageTab {
+  if (typeof window === 'undefined') return 'overview';
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('tab') === 'apps' || window.location.hash === '#apps') {
+    return 'apps';
+  }
+  return 'overview';
+}
+
 export function App() {
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
-  const [activeTab, setActiveTab] = useState<PageTab>('overview');
+  const [activeTab, setActiveTab] = useState<PageTab>(getInitialTab);
   const [expandedExp, setExpandedExp] = useState<string>('hcltech');
   const [workFilter, setWorkFilter] = useState<WorkFilter>('Featured');
   const [appsTabFilter, setAppsTabFilter] = useState<WorkFilter>('All');
@@ -152,6 +162,7 @@ export function App() {
   const [certFilter, setCertFilter] = useState<'All' | CertificationItem['category']>('All');
   const [cmdOpen, setCmdOpen] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedAppsLink, setCopiedAppsLink] = useState(false);
 
   // Contact form state (opens pre-filled mailto without backend)
   const [contactName, setContactName] = useState('');
@@ -183,11 +194,18 @@ export function App() {
         setCmdOpen((prev) => !prev);
       }
     };
+    const onHashChange = () => {
+      if (window.location.hash === '#apps') {
+        setActiveTab('apps');
+      }
+    };
     window.addEventListener('storage', onStorage);
     window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('hashchange', onHashChange);
     return () => {
       window.removeEventListener('storage', onStorage);
       window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('hashchange', onHashChange);
     };
   }, []);
 
@@ -222,18 +240,39 @@ export function App() {
     )}&body=${encodeURIComponent(body)}`;
   };
 
+  const handleCopyAppsLink = async () => {
+    const shareUrl = `${window.location.origin}/#apps`;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopiedAppsLink(true);
+      setTimeout(() => setCopiedAppsLink(false), 2400);
+    } catch {
+      window.location.hash = '#apps';
+    }
+  };
+
   const openAppsTab = (filter: WorkFilter = 'All') => {
     setAppsTabFilter(filter);
     setActiveTab('apps');
+    window.history.replaceState(null, '', '#apps');
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const openOverviewTab = (hash = '') => {
+    setActiveTab('overview');
+    window.history.replaceState(null, '', hash || window.location.pathname);
+    if (hash) {
+      setTimeout(() => {
+        document.querySelector(hash)?.scrollIntoView();
+      }, 60);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   const navigateToSection = (hash: string) => {
     if (activeTab !== 'overview') {
-      setActiveTab('overview');
-      setTimeout(() => {
-        document.querySelector(hash)?.scrollIntoView();
-      }, 60);
+      openOverviewTab(hash);
     } else {
       document.querySelector(hash)?.scrollIntoView();
     }
@@ -277,8 +316,7 @@ export function App() {
             href="#top"
             onClick={(e) => {
               e.preventDefault();
-              setActiveTab('overview');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
+              openOverviewTab();
             }}
             className="flex items-center gap-2.5 text-[var(--text-primary)] hover:opacity-85 transition-opacity"
           >
@@ -292,10 +330,7 @@ export function App() {
           >
             <button
               type="button"
-              onClick={() => {
-                setActiveTab('overview');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
+              onClick={() => openOverviewTab()}
               aria-current={activeTab === 'overview' ? 'page' : undefined}
               className={`rounded-full px-2.5 sm:px-3 py-1 transition-colors ${
                 activeTab === 'overview'
@@ -393,15 +428,35 @@ export function App() {
             <div className="flex flex-wrap items-center justify-between gap-4">
               <button
                 type="button"
-                onClick={() => setActiveTab('overview')}
+                onClick={() => openOverviewTab()}
                 className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-1.5 font-mono-code text-xs text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
               >
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Back to Overview</span>
               </button>
-              <span className="font-mono-code text-xs text-[var(--accent)]">
-                PRODUCT &amp; ENGINEERING CATALOG
-              </span>
+
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={handleCopyAppsLink}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-1.5 font-mono-code text-xs text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+                >
+                  {copiedAppsLink ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+                      <span>Link Copied!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Copy Share Link</span>
+                    </>
+                  )}
+                </button>
+                <span className="hidden sm:inline font-mono-code text-xs text-[var(--accent)]">
+                  PRODUCT &amp; ENGINEERING CATALOG
+                </span>
+              </div>
             </div>
 
             <div className="space-y-4 border-b border-[var(--border-hairline)] pb-8">

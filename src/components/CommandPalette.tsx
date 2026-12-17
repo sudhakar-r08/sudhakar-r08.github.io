@@ -50,7 +50,6 @@ export function CommandPalette({
     { id: 'copy-email', label: copied ? 'Email Copied!' : `Copy Email (${PROFILE.email})`, type: 'copy' as const },
     { id: 'github', label: 'Open GitHub (sudhakar-r08)', type: 'external' as const, href: PROFILE.github },
     { id: 'linkedin', label: 'Open LinkedIn', type: 'external' as const, href: PROFILE.linkedin },
-    { id: 'techgimmicks', label: 'Open TechGimmicks (techgimmicks.com)', type: 'external' as const, href: PROFILE.techgimmicks },
   ].filter((a) => a.label.toLowerCase().includes(query.trim().toLowerCase()));
 
   const handleSelect = (action: (typeof actions)[number]) => {

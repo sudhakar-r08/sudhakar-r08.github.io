@@ -63,8 +63,8 @@ const AUDIENCE_COPY: Record<
     ctaHref: '#experience',
   },
   business: {
-    roleTitle: 'Founder @ TechGimmicks · App & AI Builder',
-    bio: 'From greenfield MVP to Google Play & App Store launch—I partner with founders and businesses to ship reliable mobile apps, private on-device AI, and custom software.',
+    roleTitle: 'Independent App & AI Architect · Consultant',
+    bio: 'From greenfield MVP to Google Play & App Store launch—I partner with businesses and teams to ship reliable mobile apps, private on-device AI, and custom software.',
     tagline: 'I Build Apps & AI That Grow Your Business.',
     ctaLabel: 'Start a Project',
     ctaHref: '#contact',
@@ -81,7 +81,7 @@ const ABOUT_STATS = [
 const ABOUT_CHECKLIST = [
   'Senior Technical Specialist @ HCLTech',
   'Ex-Senior Lead Engineer @ Guardian Life',
-  'Founder @ TechGimmicks (Chennai)',
+  '9+ Independent Store Apps Shipped',
   'Anthropic, JetBrains & Google Cloud Certified',
 ];
 
@@ -435,16 +435,8 @@ export function App() {
                 Apps &amp; Systems <span className="gradient-text">Built to Ship.</span>
               </h1>
               <p className="max-w-2xl text-sm sm:text-base leading-relaxed text-[var(--text-secondary)]">
-                My shipped consumer apps under{' '}
-                <a
-                  href={PROFILE.techgimmicks}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-medium text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent)]"
-                >
-                  TechGimmicks
-                </a>{' '}
-                alongside open-source Android, iOS, and AI builds.
+                My independent mobile apps shipped on Google Play and the App Store alongside
+                open-source Android, iOS, and AI builds.
               </p>
 
               <div role="group" aria-label="Filter apps catalog" className="flex flex-wrap gap-2 pt-2">
@@ -463,7 +455,7 @@ export function App() {
                           : 'border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                       }`}
                     >
-                      {filter === 'Shipped Apps' ? 'TechGimmicks' : filter} ({count})
+                      {filter === 'Shipped Apps' ? 'Mobile Apps' : filter} ({count})
                     </button>
                   );
                 })}
@@ -681,7 +673,7 @@ export function App() {
                 />
                 <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs font-mono-code text-[var(--text-primary)]">
                   <span>Chennai, India</span>
-                  <span className="text-[var(--accent)]">SDE-3 · Founder</span>
+                  <span className="text-[var(--accent)]">12+ Yrs · Architect</span>
                 </div>
               </div>
             </div>
@@ -710,12 +702,12 @@ export function App() {
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <a
-                  href={PROFILE.techgimmicks}
+                  href={PROFILE.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
                 >
-                  <span>TechGimmicks</span>
+                  <span>GitHub</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </div>
@@ -765,7 +757,7 @@ export function App() {
                     </div>
                     <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
                       Developers mentored &amp; production platforms scaled—from HCLTech &amp;
-                      Guardian Life to Ayla Networks IoT and 9+ consumer apps under TechGimmicks.
+                      Guardian Life to Ayla Networks IoT and 9+ independent mobile apps.
                     </p>
                   </div>
 
@@ -835,16 +827,8 @@ export function App() {
                 Selected Projects
               </h2>
               <p className="max-w-xl text-sm text-[var(--text-secondary)]">
-                Live consumer products via{' '}
-                <a
-                  href={PROFILE.techgimmicks}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-medium text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent)]"
-                >
-                  techgimmicks.com
-                </a>{' '}
-                and open-source engineering builds.
+                Independent mobile apps on Google Play &amp; App Store alongside open-source
+                engineering builds.
               </p>
 
               <div role="group" aria-label="Filter projects" className="flex flex-wrap justify-center gap-1.5">
@@ -1324,8 +1308,8 @@ export function App() {
                       <option value="Edge AI / Automation Consulting">
                         Edge AI / Automation Consulting
                       </option>
-                      <option value="TechGimmicks Product Enquiry">
-                        TechGimmicks Product Enquiry
+                      <option value="Custom Product / Consulting Enquiry">
+                        Custom Product / Consulting Enquiry
                       </option>
                     </select>
                   </div>
@@ -1363,14 +1347,6 @@ export function App() {
                 </span>
 
                 <div className="flex flex-wrap items-center gap-6 font-serif-editorial text-lg text-[var(--text-primary)]">
-                  <a
-                    href={PROFILE.techgimmicks}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent)]"
-                  >
-                    • TechGimmicks
-                  </a>
                   <a
                     href={PROFILE.github}
                     target="_blank"

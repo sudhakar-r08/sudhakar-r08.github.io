@@ -55,7 +55,6 @@ export const PROFILE = {
   email: 'sudhakar.r08@gmail.com',
   github: 'https://github.com/sudhakar-r08',
   linkedin: 'https://www.linkedin.com/in/sudhakar-raju',
-  techgimmicks: 'https://techgimmicks.com/',
   website: 'https://sudhakar-r08.github.io',
   yearsExperience: '12+',
   publicRepos: '106',
@@ -429,7 +428,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'raniva',
     name: 'Raniva',
-    tagline: 'Private On-Device Voice AI · TechGimmicks',
+    tagline: 'Private On-Device Voice AI · Android',
     description:
       'Offline AI voice companion across 13 languages that runs directly on-device with zero accounts, zero sign-ups, and complete privacy.',
     category: 'AI & CV',
@@ -441,7 +440,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'zero-cut',
     name: 'Zero-Cut',
-    tagline: 'Teleprompter, Virtual Backdrops & Video Studio · TechGimmicks',
+    tagline: 'Teleprompter, Virtual Backdrops & Video Studio · Android',
     description:
       'Plan scenes, present with virtual backdrops and a built-in teleprompter, and record one-take videos with pause-and-resume control and MP4 export.',
     category: 'Shipped Apps',
@@ -453,7 +452,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'drikastro',
     name: 'DrikAstro',
-    tagline: 'Multilingual Vedic Astrology Companion · TechGimmicks',
+    tagline: 'Multilingual Vedic Astrology Companion · Web & Android',
     description:
       'Explore Vedic birth charts, daily Panchangam, planetary timings, and horoscopes across web and Android.',
     category: 'Shipped Apps',
@@ -465,7 +464,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'momentum',
     name: 'Momentum',
-    tagline: 'Daily Habit Loops & Focus Timers · TechGimmicks',
+    tagline: 'Daily Habit Loops & Focus Timers · Android & iOS',
     description:
       'Build habits without streak anxiety using cue-routine-reward loops, 2-minute fallback floors, focus timers, and local-first privacy on Android & iOS.',
     category: 'Shipped Apps',
@@ -478,7 +477,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'kinetic',
     name: 'Kinetic',
-    tagline: 'Workout & Food Log · TechGimmicks',
+    tagline: 'Workout & Food Log · Android & iOS',
     description:
       'Track home and gym workouts, log sets and reps, and keep a food diary with estimated calories and macros across Android & iOS.',
     category: 'Shipped Apps',
@@ -491,7 +490,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'pulseclock',
     name: 'PulseClock',
-    tagline: 'HIIT & Athlete Workout Timer · TechGimmicks',
+    tagline: 'HIIT & Athlete Workout Timer · Android & iOS',
     description:
       'Run HIIT, Tabata, EMOM, boxing, and CrossFit sessions with custom routine builders, live round counters, and voice coaching on Android & iOS.',
     category: 'Shipped Apps',
@@ -504,7 +503,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'carrom-circle',
     name: 'Carrom Circle',
-    tagline: 'Multiplayer Carrom Board Game · TechGimmicks',
+    tagline: 'Multiplayer Carrom Board Game · Android',
     description:
       'Play carrom with friends in private multiplayer rooms or practice against the computer on Android.',
     category: 'Shipped Apps',
@@ -516,7 +515,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'status-vault',
     name: 'Status Vault',
-    tagline: 'Status Photo & Video Saver · TechGimmicks',
+    tagline: 'Status Photo & Video Saver · Android',
     description:
       'Preview, save, and share status photos and videos with a built-in media player and direct gallery access.',
     category: 'Shipped Apps',
@@ -528,7 +527,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'openweather',
     name: 'OpenWeather',
-    tagline: 'Clean Weather & 5-Day Outlook · TechGimmicks',
+    tagline: 'Clean Weather & 5-Day Outlook · Android',
     description:
       'Check current conditions, five-day outlook, wind, humidity, rain details, and weather widgets on Android.',
     category: 'Shipped Apps',

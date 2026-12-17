@@ -41,7 +41,7 @@ const COMMAND_OUTPUTS: Record<string, string[]> = {
     '• 2013–2017 Anubavam, Gingerbox & Valley Point Technologies',
   ],
   projects: [
-    '• Raniva & Zero-Cut    — On-device Voice AI & Video Studio (TechGimmicks)',
+    '• Raniva & Zero-Cut    — On-device Voice AI & Video Studio',
     '• DrikAstro & Momentum — Astrology & Habit Loops (Play/App Store)',
     '• Kinetic & PulseClock — Fitness, Food Log & HIIT Timer (iOS/Android)',
     '• MeetMind             — Python/Streamlit/ChromaDB RAG assistant',
@@ -56,7 +56,6 @@ const COMMAND_OUTPUTS: Record<string, string[]> = {
   ],
   contact: [
     `Email:    ${PROFILE.email}`,
-    `Studio:   ${PROFILE.techgimmicks}`,
     `GitHub:   ${PROFILE.github}`,
     `LinkedIn: ${PROFILE.linkedin}`,
   ],

@@ -3,7 +3,6 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
-  Briefcase,
   Check,
   ChevronDown,
   Command,
@@ -12,7 +11,6 @@ import {
   LayoutGrid,
   Moon,
   Radio,
-  Rocket,
   Smartphone,
   Sparkles,
   Sun,
@@ -31,7 +29,6 @@ import { CommandPalette } from './components/CommandPalette';
 import { CircularStamp } from './components/CircularStamp';
 import { CompanyLogo, IssuerLogo, MonogramLogo, ProjectBadge } from './components/Logos';
 
-type AudienceMode = 'recruiter' | 'business';
 type PageTab = 'overview' | 'apps';
 type WorkFilter = 'Featured' | 'Shipped Apps' | 'AI & CV' | 'Open Source' | 'All';
 type ThemeMode = 'light' | 'dark';
@@ -45,30 +42,10 @@ const HERO_PILLS = [
   { label: 'SwiftUI', tilt: 'rotate-2' },
 ];
 
-const AUDIENCE_COPY: Record<
-  AudienceMode,
-  {
-    roleTitle: string;
-    bio: string;
-    tagline: string;
-    ctaLabel: string;
-    ctaHref: string;
-  }
-> = {
-  recruiter: {
-    roleTitle: 'Senior Technical Specialist · HCLTech',
-    bio: 'With 12+ years of experience, I have mentored 30+ developers and architected enterprise Android (Kotlin, Compose, MVI, NDK), Edge AI, and real-time WebRTC/IoT systems built for zero-downtime scale.',
-    tagline: 'I Architect Mobile & AI Systems That Scale.',
-    ctaLabel: 'View Experience',
-    ctaHref: '#experience',
-  },
-  business: {
-    roleTitle: 'Independent App & AI Architect · Consultant',
-    bio: 'From greenfield MVP to Google Play & App Store launch—I partner with businesses and teams to ship reliable mobile apps, private on-device AI, and custom software.',
-    tagline: 'I Build Apps & AI That Grow Your Business.',
-    ctaLabel: 'Start a Project',
-    ctaHref: '#contact',
-  },
+const HERO_UNIFIED = {
+  roleTitle: 'Senior Technical Specialist · Mobile & AI Architect',
+  bio: 'With 12+ years of experience, I’ve mentored 30+ developers and architected enterprise Android (Kotlin, Compose, MVI, NDK), Edge AI, and real-time WebRTC/IoT systems—alongside 13+ live apps on Google Play & the App Store.',
+  tagline: 'I Architect Mobile & AI Systems That Scale & Ship.',
 };
 
 const ABOUT_STATS = [
@@ -168,7 +145,6 @@ function handleCardPointerMove(e: PointerEvent<HTMLElement>) {
 export function App() {
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
   const [activeTab, setActiveTab] = useState<PageTab>('overview');
-  const [audience, setAudience] = useState<AudienceMode>('recruiter');
   const [expandedExp, setExpandedExp] = useState<string>('hcltech');
   const [workFilter, setWorkFilter] = useState<WorkFilter>('Featured');
   const [appsTabFilter, setAppsTabFilter] = useState<WorkFilter>('All');
@@ -262,8 +238,6 @@ export function App() {
       document.querySelector(hash)?.scrollIntoView();
     }
   };
-
-  const hero = AUDIENCE_COPY[audience];
 
   const filterProjectList = (filter: WorkFilter) =>
     PROJECTS.filter((project) => {
@@ -577,44 +551,14 @@ export function App() {
           <>
         {/* Asymmetric Editorial Hero (Dribbble-inspired) */}
         <section id="top" className="py-10 sm:py-16">
-          {/* Audience Switcher */}
+          {/* Status Bar */}
           <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-            <div
-              role="group"
-              aria-label="Tailor view for your role"
-              className="inline-flex rounded-full border border-[var(--border-hairline)] bg-[var(--bg-band)] p-1"
-            >
-              <button
-                type="button"
-                aria-pressed={audience === 'recruiter'}
-                onClick={() => setAudience('recruiter')}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
-                  audience === 'recruiter'
-                    ? 'bg-[var(--bg-pill-active)] text-[var(--text-pill-active)]'
-                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                }`}
-              >
-                <Briefcase className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>For Recruiters</span>
-              </button>
-              <button
-                type="button"
-                aria-pressed={audience === 'business'}
-                onClick={() => setAudience('business')}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
-                  audience === 'business'
-                    ? 'bg-[var(--bg-pill-active)] text-[var(--text-pill-active)]'
-                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                }`}
-              >
-                <Rocket className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>For Business Owners</span>
-              </button>
-            </div>
-
+            <span className="font-mono-code text-xs text-[var(--text-muted)]">
+              Senior Technical Specialist @ HCLTech · 12+ Yrs Experience
+            </span>
             <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-1.5 font-mono-code text-xs text-[var(--text-primary)]">
               <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
-              <span>Available for Leadership &amp; Product Builds</span>
+              <span>Available for Technical Leadership &amp; Product Builds</span>
             </div>
           </div>
 
@@ -682,30 +626,36 @@ export function App() {
             <div className="lg:col-span-4 order-3 space-y-5">
               <div className="inline-flex items-center gap-2 text-xs font-mono-code uppercase tracking-wider text-[var(--accent)]">
                 <Sparkles className="h-4 w-4" aria-hidden="true" />
-                <span>{hero.roleTitle}</span>
+                <span>{HERO_UNIFIED.roleTitle}</span>
               </div>
 
               <p className="text-sm sm:text-base leading-relaxed text-[var(--text-secondary)]">
-                {hero.bio}
+                {HERO_UNIFIED.bio}
               </p>
 
               <p className="font-serif-editorial text-2xl sm:text-3xl leading-snug text-[var(--text-primary)]">
-                {hero.tagline}
+                {HERO_UNIFIED.tagline}
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <a
-                  href={hero.ctaHref}
+                  href="#contact"
                   className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-on)] hover:bg-[var(--accent-hover)] transition-colors"
                 >
-                  <span>{hero.ctaLabel}</span>
+                  <span>Start a Conversation</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+                <a
+                  href="#experience"
+                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
+                >
+                  <span>View Experience</span>
                 </a>
                 <a
                   href={PROFILE.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
+                  className="inline-flex items-center gap-1 px-2 py-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
                 >
                   <span>GitHub</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

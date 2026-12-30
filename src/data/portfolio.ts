@@ -428,14 +428,15 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'raniva',
     name: 'Raniva',
-    tagline: 'Private On-Device Voice AI · Android',
+    tagline: 'Private On-Device Voice AI · Android & iOS',
     description:
       'Offline AI voice companion across 13 languages that runs directly on-device with zero accounts, zero sign-ups, and complete privacy.',
     category: 'AI & CV',
-    language: 'Android · On-Device AI',
+    language: 'Android & iOS · On-Device AI',
     liveUrl: 'https://raniva.app/',
     playStoreUrl: 'https://play.google.com/store/apps/details?id=com.raniva.companion',
-    tags: ['On-Device AI', '13 Languages', 'Offline', 'Android'],
+    appStoreUrl: 'https://apps.apple.com/app/raniva-ai-voice-companion/id6841087037',
+    tags: ['On-Device AI', '13 Languages', 'Offline', 'Android', 'iOS'],
   },
   {
     id: 'zero-cut',

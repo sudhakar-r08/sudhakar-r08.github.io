@@ -29,8 +29,9 @@ import { BentoPreview } from './components/BentoPreview';
 import { CommandPalette } from './components/CommandPalette';
 import { CircularStamp } from './components/CircularStamp';
 import { CompanyLogo, IssuerLogo, MonogramLogo, ProjectBadge } from './components/Logos';
+import { AppsWordWeb } from './components/AppsWordWeb';
 
-type PageTab = 'overview' | 'apps';
+type PageTab = 'overview' | 'apps' | 'web';
 type WorkFilter = 'Featured' | 'Shipped Apps' | 'AI & CV' | 'Open Source' | 'All';
 type ThemeMode = 'light' | 'dark';
 
@@ -146,6 +147,9 @@ function handleCardPointerMove(e: PointerEvent<HTMLElement>) {
 function getInitialTab(): PageTab {
   if (typeof window === 'undefined') return 'overview';
   const params = new URLSearchParams(window.location.search);
+  if (params.get('tab') === 'web' || window.location.hash === '#app-web') {
+    return 'web';
+  }
   if (params.get('tab') === 'apps' || window.location.hash === '#apps') {
     return 'apps';
   }
@@ -195,7 +199,9 @@ export function App() {
       }
     };
     const onHashChange = () => {
-      if (window.location.hash === '#apps') {
+      if (window.location.hash === '#app-web') {
+        setActiveTab('web');
+      } else if (window.location.hash === '#apps') {
         setActiveTab('apps');
       }
     };
@@ -255,6 +261,12 @@ export function App() {
     setAppsTabFilter(filter);
     setActiveTab('apps');
     window.history.replaceState(null, '', '#apps');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const openWebTab = () => {
+    setActiveTab('web');
+    window.history.replaceState(null, '', '#app-web');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -353,6 +365,19 @@ export function App() {
               <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Apps ({PROJECTS.length})</span>
             </button>
+            <button
+              type="button"
+              onClick={openWebTab}
+              aria-current={activeTab === 'web' ? 'page' : undefined}
+              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 sm:px-3 py-1 transition-colors ${
+                activeTab === 'web'
+                  ? 'bg-[var(--bg-pill-active)] font-medium text-[var(--text-pill-active)]'
+                  : 'hover:text-[var(--text-primary)]'
+              }`}
+            >
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>App Web</span>
+            </button>
             <a
               href="#about"
               onClick={(e) => {
@@ -422,7 +447,9 @@ export function App() {
       </header>
 
       <main id="main-content" className="mx-auto max-w-6xl px-5">
-        {activeTab === 'apps' ? (
+        {activeTab === 'web' ? (
+          <AppsWordWeb onBack={() => openOverviewTab()} />
+        ) : activeTab === 'apps' ? (
           /* Dedicated Tomorrow Lab-Inspired Apps & Projects Catalog Tab */
           <section className="py-12 sm:py-16 space-y-10">
             <div className="flex flex-wrap items-center justify-between gap-4">

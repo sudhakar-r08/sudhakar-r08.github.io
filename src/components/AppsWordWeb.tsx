@@ -281,6 +281,7 @@ export function AppsWordWeb({ onBack }: AppsWordWebProps) {
   const [orbitPlaying, setOrbitPlaying] = useState(true);
   const [touring, setTouring] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
+  const [dockHoverIdx, setDockHoverIdx] = useState<number | null>(null);
   const [elapsed, setElapsed] = useState(0); // accumulated orbit seconds
 
   const stageRef = useRef<HTMLDivElement>(null);
@@ -936,6 +937,95 @@ export function AppsWordWeb({ onBack }: AppsWordWebProps) {
             </div>
           </div>
         )}
+      </div>
+
+      {/* Liquid Glass OS Dock / Live App Switcher (macOS-style magnification synced with orbits) */}
+      <div className="hidden md:flex flex-col items-center gap-2 -mt-2">
+        <div
+          onMouseLeave={() => {
+            setDockHoverIdx(null);
+            scheduleHide();
+          }}
+          className="relative inline-flex items-end gap-2.5 rounded-[26px] border border-[var(--border-strong)] bg-[var(--bg-surface)]/75 px-4 py-2.5 backdrop-blur-xl shadow-xl"
+          style={{
+            boxShadow:
+              '0 18px 46px -14px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14)',
+          }}
+          role="toolbar"
+          aria-label="Live App Switcher Dock"
+        >
+          {PLANET_APPS.map((app, i) => {
+            const matches = filter === 'all' || app.platforms.includes(filter);
+            const isCurrent = activeApp?.id === app.id;
+            const dist = dockHoverIdx === null ? 99 : Math.abs(dockHoverIdx - i);
+            const scale =
+              dist === 0 ? 1.5 : dist === 1 ? 1.24 : dist === 2 ? 1.09 : 1;
+            const liftY =
+              dist === 0 ? -14 : dist === 1 ? -7 : dist === 2 ? -2 : 0;
+
+            return (
+              <button
+                key={`dock-${app.id}`}
+                type="button"
+                aria-label={`Inspect ${app.name}`}
+                onMouseEnter={() => {
+                  cancelHide();
+                  setDockHoverIdx(i);
+                  if (!pinnedId && !touring) setHoveredId(app.id);
+                }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setTouring(false);
+                  setPinnedId((prev) => (prev === app.id ? null : app.id));
+                  setHoveredId(app.id);
+                }}
+                className={`group relative flex flex-col items-center focus:outline-none transition-opacity duration-200 ${
+                  matches ? 'opacity-100' : 'opacity-25'
+                }`}
+              >
+                {/* Floating macOS-style label pill */}
+                {dockHoverIdx === i && (
+                  <span
+                    className="pointer-events-none absolute -top-11 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)]/95 px-2.5 py-0.5 text-[11px] font-semibold text-[var(--text-primary)] whitespace-nowrap shadow-md backdrop-blur-md"
+                  >
+                    {app.name}
+                  </span>
+                )}
+
+                <div
+                  className="h-12 w-12 rounded-[14px] overflow-hidden border-2 bg-[var(--bg-canvas)] shadow-md transition-all duration-150 ease-out"
+                  style={{
+                    borderColor: isCurrent || dockHoverIdx === i ? app.color : 'var(--border-hairline)',
+                    transform: `translateY(${liftY}px) scale(${scale})`,
+                    boxShadow:
+                      isCurrent || dockHoverIdx === i
+                        ? `0 10px 24px -6px ${app.color}88`
+                        : undefined,
+                  }}
+                >
+                  <img
+                    src={app.logo}
+                    alt={app.name}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+
+                {/* Running indicator dot */}
+                <span
+                  aria-hidden="true"
+                  className="mt-1.5 h-1.5 w-1.5 rounded-full transition-all duration-200"
+                  style={{
+                    backgroundColor: isCurrent ? app.color : 'transparent',
+                    boxShadow: isCurrent ? `0 0 8px ${app.color}` : undefined,
+                  }}
+                />
+              </button>
+            );
+          })}
+        </div>
+        <span className="font-mono-code text-[11px] text-[var(--text-muted)]">
+          Live App Dock · Hover to magnify &amp; focus planet · Click to pin
+        </span>
       </div>
 
       {/* Mobile / Narrow Viewport Grid */}

@@ -638,8 +638,11 @@ export function App() {
             <span className="font-mono-code text-xs text-[var(--text-muted)]">
               Senior Technical Specialist @ HCLTech · 12+ Yrs Experience
             </span>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-1.5 font-mono-code text-xs text-[var(--text-primary)]">
-              <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-1.5 font-mono-code text-xs text-[var(--text-primary)] shadow-xs">
+              <span className="relative flex h-2 w-2" aria-hidden="true">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+              </span>
               <span>Available for Technical Leadership &amp; Product Builds</span>
             </div>
           </div>
@@ -668,7 +671,7 @@ export function App() {
                 {HERO_PILLS.map((pill) => (
                   <span
                     key={pill.label}
-                    className={`${pill.tilt} inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-medium text-[var(--text-primary)] shadow-sm transition-transform hover:rotate-0`}
+                    className={`${pill.tilt} inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-medium text-[var(--text-primary)] shadow-sm transition-all duration-200 hover:rotate-0 hover:scale-110 hover:-translate-y-1 hover:border-[var(--accent)]`}
                   >
                     <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
                     {pill.label}
@@ -685,21 +688,31 @@ export function App() {
               </div>
             </div>
 
-            {/* Center Portrait Arch with Bottom Fade */}
+            {/* Center Portrait Arch with Animated Ambient Halo */}
             <div className="lg:col-span-4 order-1 lg:order-2 flex justify-center">
-              <div className="relative w-64 sm:w-72 overflow-hidden rounded-[2rem] border border-[var(--border-hairline)] bg-[var(--bg-band)] shadow-xl">
-                <img
-                  src="/portrait.jpg"
-                  alt="Sudhakar Raju"
-                  className="h-80 sm:h-96 w-full object-cover object-top"
+              <div className="relative">
+                <div
+                  aria-hidden="true"
+                  className="portrait-halo pointer-events-none absolute -inset-4 rounded-[2.6rem] bg-gradient-to-tr from-emerald-500/25 via-sky-500/20 to-violet-500/25 blur-2xl"
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[var(--bg-canvas)] via-[var(--bg-canvas)]/55 to-transparent"
+                  className="orbit-spin pointer-events-none absolute -inset-3 rounded-[2.4rem] border border-dashed border-[var(--border-strong)] opacity-35"
                 />
-                <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs font-mono-code text-[var(--text-primary)]">
-                  <span>Chennai, India</span>
-                  <span className="text-[var(--accent)]">12+ Yrs · Architect</span>
+                <div className="relative w-64 sm:w-72 overflow-hidden rounded-[2rem] border border-[var(--border-strong)] bg-[var(--bg-band)] shadow-2xl group">
+                  <img
+                    src="/portrait.jpg"
+                    alt="Sudhakar Raju"
+                    className="h-80 sm:h-96 w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[var(--bg-canvas)] via-[var(--bg-canvas)]/55 to-transparent"
+                  />
+                  <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs font-mono-code text-[var(--text-primary)]">
+                    <span>Chennai, India</span>
+                    <span className="text-[var(--accent)]">12+ Yrs · Architect</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -722,17 +735,19 @@ export function App() {
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <a
                   href="#contact"
-                  className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-on)] hover:bg-[var(--accent-hover)] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-on)] shadow-md hover:bg-[var(--accent-hover)] transition-all hover:-translate-y-0.5"
                 >
                   <span>Start a Conversation</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
-                <a
-                  href="#experience"
-                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
+                <button
+                  type="button"
+                  onClick={openWebTab}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent)]/45 bg-[var(--accent-soft)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--accent)] transition-all hover:-translate-y-0.5"
                 >
-                  <span>View Experience</span>
-                </a>
+                  <Sparkles className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+                  <span>Explore App Web</span>
+                </button>
                 <a
                   href={PROFILE.github}
                   target="_blank"
@@ -767,9 +782,9 @@ export function App() {
                     {ABOUT_STATS.map((stat) => (
                       <div
                         key={stat.label}
-                        className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 shadow-xs"
+                        className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-[var(--accent)]/50 hover:shadow-md"
                       >
-                        <div className="font-display text-2xl font-bold text-[var(--text-primary)]">
+                        <div className="font-display text-2xl font-bold gradient-text">
                           {stat.value}
                         </div>
                         <div className="mt-1 text-xs text-[var(--text-muted)]">{stat.label}</div>
@@ -1003,20 +1018,22 @@ export function App() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-                {TRUST_LOGOS.map((logo) => (
-                  <div
-                    key={logo.name}
-                    className="flex items-center gap-2.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-3 text-xs font-medium text-[var(--text-primary)] shadow-2xs"
-                  >
-                    {logo.kind === 'company' ? (
-                      <CompanyLogo company={logo.name} className="h-7 w-7 shrink-0" />
-                    ) : (
-                      <IssuerLogo issuer={logo.name} />
-                    )}
-                    <span className="leading-tight">{logo.name}</span>
-                  </div>
-                ))}
+              <div className="marquee-viewport py-1" aria-label="Organizations and certification issuers">
+                <div className="marquee-track">
+                  {[...TRUST_LOGOS, ...TRUST_LOGOS].map((logo, idx) => (
+                    <div
+                      key={`${logo.name}-${idx}`}
+                      className="flex items-center gap-2.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-3 text-xs font-medium text-[var(--text-primary)] shadow-2xs shrink-0 transition-colors hover:border-[var(--border-strong)]"
+                    >
+                      {logo.kind === 'company' ? (
+                        <CompanyLogo company={logo.name} className="h-7 w-7 shrink-0" />
+                      ) : (
+                        <IssuerLogo issuer={logo.name} />
+                      )}
+                      <span className="leading-tight whitespace-nowrap">{logo.name}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </Reveal>

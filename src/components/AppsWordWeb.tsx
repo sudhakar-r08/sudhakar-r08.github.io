@@ -416,7 +416,7 @@ export function AppsWordWeb({ onBack }: AppsWordWebProps) {
     : 0;
 
   return (
-    <section className="py-10 sm:py-14 space-y-8">
+    <section className="pt-3 pb-10 sm:pt-4 sm:pb-12 space-y-5">
       <style>{`
         @keyframes starPulse {
           0%, 100% { opacity: 0.16; }
@@ -439,115 +439,7 @@ export function AppsWordWeb({ onBack }: AppsWordWebProps) {
         }
       `}</style>
 
-      {/* Top Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <button
-          type="button"
-          onClick={onBack}
-          className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-1.5 font-mono-code text-xs text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Back to Overview</span>
-        </button>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => {
-              setOrbitPlaying((prev) => !prev);
-              setTouring(false);
-            }}
-            className="hidden md:inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
-          >
-            {orbitPlaying ? (
-              <>
-                <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Pause Orbits</span>
-              </>
-            ) : (
-              <>
-                <Play className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Resume Orbits</span>
-              </>
-            )}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setTouring((prev) => !prev)}
-            className={`hidden md:inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all ${
-              touring
-                ? 'bg-[var(--accent)] text-[var(--accent-on)] border-transparent shadow-sm'
-                : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--border-strong)]'
-            }`}
-          >
-            <Orbit className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{touring ? 'Stop Tour' : 'Guided Tour'}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={handleCopyLink}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
-          >
-            {copiedLink ? (
-              <>
-                <Check className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
-                <span>Link copied</span>
-              </>
-            ) : (
-              <>
-                <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Share System</span>
-              </>
-            )}
-          </button>
-        </div>
-      </div>
-
-      {/* Heading & Filters */}
-      <div className="flex flex-wrap items-end justify-between gap-5">
-        <div className="space-y-2 max-w-2xl">
-          <p className="inline-flex items-center gap-1.5 font-mono-code text-xs uppercase tracking-[0.18em] text-[var(--accent)]">
-            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>4 Orbits · 10 Worlds</span>
-          </p>
-          <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
-            The App Planetary System
-          </h1>
-          <p className="text-sm sm:text-base text-[var(--text-secondary)]">
-            Ten purpose-built apps orbiting around everyday life. Hover any planet to pause its
-            orbit and inspect its main screen, features, and store links side by side.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap gap-2">
-          {FILTERS.map((f) => {
-            const active = filter === f.id;
-            return (
-              <button
-                key={f.id}
-                type="button"
-                onClick={() => {
-                  setFilter(f.id);
-                  setTouring(false);
-                  setPinnedId(null);
-                  setHoveredId(null);
-                }}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold border transition-colors ${
-                  active
-                    ? 'bg-[var(--bg-pill-active)] text-[var(--text-pill-active)] border-transparent'
-                    : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] border-[var(--border-hairline)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
-                }`}
-              >
-                {f.label}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Desktop Planetary Solar System Stage */}
+      {/* Desktop Planetary Solar System Stage — framed immediately above the fold */}
       <div
         ref={stageRef}
         onClick={() => {
@@ -555,7 +447,7 @@ export function AppsWordWeb({ onBack }: AppsWordWebProps) {
           setPinnedId(null);
           setHoveredId(null);
         }}
-        className="relative hidden md:block w-full h-[680px] rounded-3xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] overflow-hidden shadow-xl select-none"
+        className="relative hidden md:block w-full h-[calc(100vh-195px)] min-h-[540px] max-h-[650px] rounded-3xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] overflow-hidden shadow-xl select-none"
       >
         {/* Deep Cosmos / Observatory Ambient Backdrop */}
         <div
@@ -1098,19 +990,127 @@ export function AppsWordWeb({ onBack }: AppsWordWebProps) {
         ))}
       </div>
 
-      {/* Orbit Legend */}
-      <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--text-secondary)]">
-        <div className="flex flex-wrap gap-4">
-          {Object.values(ORBITS).map((orb) => (
-            <span key={orb.label} className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full" style={{ backgroundColor: orb.color }} />
-              <span>{orb.label}</span>
-            </span>
-          ))}
+      {/* Orbit Legend + Controls Below the Stage (so #app-web opens directly on the Planetary System + Dock) */}
+      <div className="pt-4 border-t border-[var(--border-hairline)] space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--text-secondary)]">
+          <div className="flex flex-wrap gap-4">
+            {Object.values(ORBITS).map((orb) => (
+              <span key={orb.label} className="inline-flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded-full" style={{ backgroundColor: orb.color }} />
+                <span>{orb.label}</span>
+              </span>
+            ))}
+          </div>
+          <span className="hidden md:inline">
+            Hover pauses orbit · Click to pin · <kbd className="font-mono-code">←</kbd>/<kbd className="font-mono-code">→</kbd> to jump planets
+          </span>
         </div>
-        <span className="hidden md:inline">
-          Hover pauses orbit · Click to pin · <kbd className="font-mono-code">←</kbd>/<kbd className="font-mono-code">→</kbd> to jump planets
-        </span>
+
+        <div className="flex flex-wrap items-end justify-between gap-5">
+          <div className="space-y-1.5 max-w-xl">
+            <p className="inline-flex items-center gap-1.5 font-mono-code text-xs uppercase tracking-[0.18em] text-[var(--accent)]">
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>4 Orbits · 10 Worlds</span>
+            </p>
+            <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)]">
+              The App Planetary System
+            </h1>
+            <p className="text-sm text-[var(--text-secondary)]">
+              Ten purpose-built apps orbiting around everyday life. Hover any planet or dock icon to
+              pause its orbit and inspect its main screen, features, and store links.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {FILTERS.map((f) => {
+              const active = filter === f.id;
+              return (
+                <button
+                  key={f.id}
+                  type="button"
+                  onClick={() => {
+                    setFilter(f.id);
+                    setTouring(false);
+                    setPinnedId(null);
+                    setHoveredId(null);
+                  }}
+                  className={`rounded-full px-3 py-1.5 text-xs font-semibold border transition-colors ${
+                    active
+                      ? 'bg-[var(--bg-pill-active)] text-[var(--text-pill-active)] border-transparent'
+                      : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] border-[var(--border-hairline)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
+                  }`}
+                >
+                  {f.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={onBack}
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-1.5 font-mono-code text-xs text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Back to Overview</span>
+          </button>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setOrbitPlaying((prev) => !prev);
+                setTouring(false);
+              }}
+              className="hidden md:inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
+            >
+              {orbitPlaying ? (
+                <>
+                  <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Pause Orbits</span>
+                </>
+              ) : (
+                <>
+                  <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Resume Orbits</span>
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setTouring((prev) => !prev)}
+              className={`hidden md:inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                touring
+                  ? 'bg-[var(--accent)] text-[var(--accent-on)] border-transparent shadow-sm'
+                  : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--border-strong)]'
+              }`}
+            >
+              <Orbit className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{touring ? 'Stop Tour' : 'Guided Tour'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleCopyLink}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
+            >
+              {copiedLink ? (
+                <>
+                  <Check className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+                  <span>Link copied</span>
+                </>
+              ) : (
+                <>
+                  <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Share System</span>
+                </>
+              )}
+            </button>
+          </div>
+        </div>
       </div>
     </section>
   );

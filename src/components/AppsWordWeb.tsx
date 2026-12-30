@@ -100,7 +100,6 @@ const PLANET_APPS: PlanetApp[] = [
     color: '#3b82f6',
     logo: '/apps/openweather.png',
     screen: '/apps/screens/openweather.png',
-    landscape: true,
     cat: 'Weather · Android',
     platforms: ['android'],
     status: 'Updating',

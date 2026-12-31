@@ -29,7 +29,7 @@ import { BentoPreview } from './components/BentoPreview';
 import { CommandPalette } from './components/CommandPalette';
 import { CircularStamp } from './components/CircularStamp';
 import { CompanyLogo, IssuerLogo, MonogramLogo, ProjectBadge } from './components/Logos';
-import { AppsWordWeb } from './components/AppsWordWeb';
+import { AppsWordWeb, AppleIcon, GooglePlayIcon } from './components/AppsWordWeb';
 
 type PageTab = 'overview' | 'apps' | 'web';
 type WorkFilter = 'Featured' | 'Shipped Apps' | 'AI & CV' | 'Open Source' | 'All';
@@ -575,10 +575,10 @@ export function App() {
                             href={project.playStoreUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-0.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono-code text-xs text-[var(--text-primary)] hover:border-[var(--border-strong)]"
+                            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono-code text-xs text-[var(--text-primary)] hover:border-[var(--border-strong)]"
                           >
+                            <GooglePlayIcon className="h-3.5 w-3.5 shrink-0" />
                             <span>Play</span>
-                            <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                           </a>
                         )}
                         {project.appStoreUrl && (
@@ -586,10 +586,10 @@ export function App() {
                             href={project.appStoreUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-0.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono-code text-xs text-[var(--text-primary)] hover:border-[var(--border-strong)]"
+                            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono-code text-xs text-[var(--text-primary)] hover:border-[var(--border-strong)]"
                           >
+                            <AppleIcon className="h-3.5 w-3.5 shrink-0" />
                             <span>iOS</span>
-                            <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                           </a>
                         )}
                         {project.repoUrl && (
@@ -957,10 +957,10 @@ export function App() {
                             href={project.playStoreUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-0.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono-code text-xs text-[var(--text-primary)] hover:border-[var(--border-strong)]"
+                            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono-code text-xs text-[var(--text-primary)] hover:border-[var(--border-strong)]"
                           >
+                            <GooglePlayIcon className="h-3.5 w-3.5 shrink-0" />
                             <span>Play</span>
-                            <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                           </a>
                         )}
                         {project.appStoreUrl && (
@@ -968,10 +968,10 @@ export function App() {
                             href={project.appStoreUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-0.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono-code text-xs text-[var(--text-primary)] hover:border-[var(--border-strong)]"
+                            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono-code text-xs text-[var(--text-primary)] hover:border-[var(--border-strong)]"
                           >
+                            <AppleIcon className="h-3.5 w-3.5 shrink-0" />
                             <span>iOS</span>
-                            <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                           </a>
                         )}
                         {project.repoUrl && (

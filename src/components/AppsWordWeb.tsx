@@ -270,6 +270,25 @@ const STARFIELD = Array.from({ length: 58 }, (_, i) => ({
 const CENTER_X = 550;
 const CENTER_Y = 340;
 
+export function GooglePlayIcon({ className = 'h-3.5 w-3.5' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 26" aria-hidden="true">
+      <path fill="#32BBFF" d="M1 1L14 13 1 25Z" />
+      <path fill="#00D26A" d="M1 1L17 10 14 13Z" />
+      <path fill="#FFCE00" d="M17 10L23 13 17 16 14 13Z" />
+      <path fill="#FF4B55" d="M1 25L14 13 17 16Z" />
+    </svg>
+  );
+}
+
+export function AppleIcon({ className = 'h-3.5 w-3.5' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z" />
+    </svg>
+  );
+}
+
 interface AppsWordWebProps {
   onBack: () => void;
 }
@@ -766,10 +785,10 @@ export function AppsWordWeb({ onBack }: AppsWordWebProps) {
                       href={activeApp.play}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-lg bg-[var(--bg-pill-active)] px-3 py-2 text-xs font-semibold text-[var(--text-pill-active)] hover:opacity-90 transition-opacity"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--bg-pill-active)] px-3 py-2 text-xs font-semibold text-[var(--text-pill-active)] hover:opacity-90 transition-opacity"
                     >
+                      <GooglePlayIcon className="h-3.5 w-3.5 shrink-0" />
                       <span>Google Play</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
                   )}
                   {activeApp.ios && (
@@ -777,10 +796,10 @@ export function AppsWordWeb({ onBack }: AppsWordWebProps) {
                       href={activeApp.ios}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
                     >
+                      <AppleIcon className="h-3.5 w-3.5 shrink-0" />
                       <span>App Store</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
                   )}
                   {activeApp.web && (
@@ -959,9 +978,10 @@ export function AppsWordWeb({ onBack }: AppsWordWebProps) {
                     href={app.play}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-lg bg-[var(--bg-pill-active)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text-pill-active)]"
+                    className="inline-flex items-center gap-1 rounded-lg bg-[var(--bg-pill-active)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text-pill-active)]"
                   >
-                    Play ↗
+                    <GooglePlayIcon className="h-3 w-3 shrink-0" />
+                    <span>Google Play</span>
                   </a>
                 )}
                 {app.ios && (
@@ -969,9 +989,10 @@ export function AppsWordWeb({ onBack }: AppsWordWebProps) {
                     href={app.ios}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-lg border border-[var(--border-hairline)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text-primary)]"
+                    className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-hairline)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text-primary)]"
                   >
-                    iOS ↗
+                    <AppleIcon className="h-3 w-3 shrink-0" />
+                    <span>App Store</span>
                   </a>
                 )}
                 {app.web && (

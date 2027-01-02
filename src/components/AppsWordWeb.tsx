@@ -241,12 +241,13 @@ const PLANET_APPS: PlanetApp[] = [
     logo: '/apps/tidely.png',
     screen: '/apps/screens/tidely.webp',
     ringed: true,
-    cat: 'Period Tracker · Android',
-    platforms: ['soon', 'android'],
-    status: 'Coming Soon',
+    cat: 'Period Tracker · Android (iOS in review)',
+    platforms: ['android'],
+    status: 'Live',
     purpose: '100% offline, encrypted menstrual cycle tracker with phase-based guidance.',
     features: ['SQLCipher encryption', 'Adaptive PCOS/irregular engine', 'Doctor-ready PDF reports'],
     diff: 'Zero internet permission & one-time Pro — never a subscription.',
+    play: 'https://play.google.com/store/apps/details?id=app.tidely',
     web: 'https://tidelyapp.web.app',
   },
 ];
@@ -256,7 +257,6 @@ const FILTERS: Array<{ id: PlatformFilter; label: string }> = [
   { id: 'android', label: 'Android' },
   { id: 'ios', label: 'iOS' },
   { id: 'web', label: 'Web' },
-  { id: 'soon', label: 'Coming Soon' },
 ];
 
 // Deterministic starfield coordinates
